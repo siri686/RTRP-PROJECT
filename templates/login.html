@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Flood Damage Assessment</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+</head>
+<body>
+  <div class="login-wrapper">
+    <div class="login-box">
+      <h1>Flood Damage Assessment using satellite images</h1>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <ul class="flash-messages">
+            {% for category, message in messages %}
+              <li class="{{ category }}">{{ message }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      {% endwith %}
+
+      <form method="POST">
+        <div class="input-group">
+          <label for="username">Email</label>
+          <input type="email" id="email" name="email" placeholder="Enter your Email" required>
+        </div>
+
+        <div class="input-group password-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter your Password" required>
+          <button type="button" id="togglePassword">👁️</button>
+        </div>
+
+        <div class="options">
+          <label><input type="checkbox" name="remember"> Remember Me</label>
+          <a class="forgot-password" href="{{ url_for('forgot_password') }}">Forgot Password?</a>
+        </div>
+
+        <button type="submit">Login</button>
+        
+        <p style="margin-top: 15px;">Don't have an account?
+          <a class="forgot-password" href="{{ url_for('register') }}">Register here</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const toggleBtn = document.getElementById("togglePassword");
+    const passwordInput = document.getElementById("password");
+    toggleBtn.addEventListener("click", function () {
+      const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
+      passwordInput.setAttribute("type", type);
+      toggleBtn.textContent = type === "password" ? "👁️" : "🔒";
+    });
+  </script>
+</body>
+</html>
+

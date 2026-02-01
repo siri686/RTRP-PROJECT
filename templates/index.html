@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flood Damage Assessment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div class="glass-container">
+    <h2>Flood Damage Assessment using satellite images</h2>
+
+    <div class="user-info">
+        
+        <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+    </div>
+
+    <form id="floodForm" method="POST" enctype="multipart/form-data">
+        <div class="input-group">
+            <label for="preFlood"><i class="fa fa-cloud-upload"></i> Upload Pre-Flood Image</label>
+            <input type="file" id="preFlood" name="pre_flood" accept="image/*" onchange="previewImage('preFlood', 'preFloodPreview')" required>
+            
+        </div>
+
+        <div class="input-group">
+            <label for="postFlood"><i class="fa fa-cloud-upload"></i> Upload Post-Flood Image</label>
+            <input type="file" id="postFlood" name="post_flood" accept="image/*" onchange="previewImage('postFlood', 'postFloodPreview')" required>
+            
+        </div></br>
+
+        <div class="input-group">
+            <label for="date"><i class="fa fa-calendar"></i> Date of Flood</label>
+            <input type="date" id="date" name="date" required>
+        </div>
+
+        <br><div class="input-group">
+            <label for="location"><i class="fa fa-map-marker"></i> Location</label>
+            <input type="text" id="location" name="location" placeholder="Enter location" required>
+        </div></br>
+
+       
+
+        <button type="submit" class="analyze-btn">Analyze</button>
+    </form>
+
+    <div id="loading" class="loading">Analyzing...</div>
+    <div id="result"></div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

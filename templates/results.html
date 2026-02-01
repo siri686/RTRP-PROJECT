@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flood Damage Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='results.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2 class="title">Flood Damage Analysis Results</h2>
+
+    <!-- Result Card -->
+    <div class="result-card">
+        <p><strong>Date of Flood:</strong> {{ date }}</p>
+        <p><strong>Location:</strong> {{ location }}</p>
+        <p><strong>Flood Water Level:</strong> {{ level }} meters</p>
+        
+
+        <p><strong>Damage Percentage:</strong> {{ damage_percentage }}%</p>
+        <p><strong>Severity:</strong> {{ severity }}</p>
+
+        <!-- Display Processed Image -->
+        <div class="image-container">
+            <img src="{{ url_for('processed_image', filename='damage_overlay.jpg') }}" alt="Damage Overlay" class="damage-image">
+        </div>
+
+        <!-- Legend Below the Image -->
+        <div class="legend">
+            <h4>Color Indications:</h4>
+            <p><span class="color-box" style="background-color: red;"></span> Damaged Area</p>
+            <p><span class="color-box" style="background-color: white; border: 1px solid #ccc;"></span> No Damage</p>
+            <p><span class="color-box" style="background-color: green;"></span>Unaffected land or healthy vegetation</p>
+            <p><span class="color-box" style="background-color: blue;"></span> Deep water zones or wet shadows</p>
+            <p><span class="color-box" style="background-color: black;"></span> Rivers, lakes, or standing water</p>
+        </div>
+
+        <div class="severity-description">
+            {% if severity == "Low" %}
+                <p>This damage is minimal. It may require basic cleanup and monitoring.</p>
+                <p><strong>Future Considerations:</strong> While the damage is minimal, it’s important to monitor for any potential future risks. Regular checks on infrastructure, drainage systems, and small repairs will help maintain the integrity of the property.</p>
+                <p><strong>Impact on Infrastructure:</strong> Limited impact on infrastructure. Continue with regular inspections.</p>
+                <p><strong>Farmland Effect:</strong> Low impact on farmlands. No significant crop loss. Ensure irrigation systems are functioning properly to prevent further issues.</p>
+            {% elif severity == "Moderate" %}
+                <p>Consider repairing key infrastructure and monitoring for further damage.</p>
+                <p><strong>Future Considerations:</strong> Depending on the extent of damage to key infrastructure, it may be necessary to conduct further assessments. Planning for future flood events and strengthening structures is recommended.</p>
+                <p><strong>Impact on Infrastructure:</strong> Moderate damage to infrastructure. Roads, utilities, and other essential services may require repairs or replacements. Some structures may need reinforcement.</p>
+                <p><strong>Farmland Effect:</strong> Significant effect on farmlands. Crops might have been affected, and irrigation systems could be damaged. Assess farmland conditions and take preventive measures to preserve soil quality and protect crops in the future.</p>
+            {% else %}
+                <p>Significant damage detected. Immediate response and repair are recommended.</p>
+                <p><strong>Future Considerations:</strong> Given the severity of the damage, long-term recovery efforts are crucial. Plans for rebuilding and reinforcing infrastructure must be a priority, and ongoing monitoring for potential future damage is necessary.</p>
+                <p><strong>Impact on Infrastructure:</strong> Severe damage to infrastructure. Immediate action required to repair roads, utilities, and other critical systems. Reconstruction efforts should be prioritized for safety and functionality.</p>
+                <p><strong>Farmland Effect:</strong> Farmlands likely affected by severe flooding. Extensive crop loss is possible. Consider seeking assistance for rebuilding irrigation systems, soil restoration, and possible government aid for farmers affected by natural disasters.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Additional Actions -->
+    <div class="actions">
+        <a href="{{ url_for('index') }}">
+            <button class="analyze-button">Analyze Another</button>
+        </a>
+    </div>
+
+</div>
+
+<style>
+/* Add this small CSS inside your page or move it into results.css */
+.color-box {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+    vertical-align: middle;
+    border-radius: 4px;
+}
+.legend {
+    margin-top: 20px;
+    background: #f9f9f9;
+    padding: 10px;
+    border-radius: 8px;
+}
+.legend h4 {
+    margin-bottom: 8px;
+}
+</style>
+
+</body>
+</html>
